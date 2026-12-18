@@ -1,0 +1,48 @@
+{
+  "name": "worldstream-tv-unified",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node --import tsx server/production-server.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx server/test-stream.mjs",
+    "test:production": "npm run build && node server/test-production.mjs",
+    "test:live": "node --import tsx server/test-live.mjs",
+    "import:channels": "node server/import-channels.mjs",
+    "test:ui": "node server/test-ui.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@supabase/supabase-js": "^2.57.4",
+    "busboy": "^1.6.0",
+    "connect": "^3.7.0",
+    "dotenv": "^17.2.1",
+    "hls.js": "^1.7.5",
+    "lucide-react": "^1.94.0",
+    "mpegts.js": "^1.8.2",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "4.1.17",
+    "@types/busboy": "^1.5.4",
+    "@types/connect": "^3.4.38",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}

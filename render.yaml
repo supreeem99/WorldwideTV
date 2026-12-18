@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: worldstream-tv
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build && npm prune --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/client/bootstrap
+    envVars:
+      - key: NODE_VERSION
+        value: 20.20.2
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: CLIENT_SECRET
+        generateValue: true
+      - key: STREAM_PROXY_ALLOWED_HOSTS
+        value: ""
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: PUBLIC_HOST
+        fromService:
+          name: worldstream-tv
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
